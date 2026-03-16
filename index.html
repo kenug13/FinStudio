@@ -847,7 +847,7 @@ Gunakan gaya bahasa: "${narratorStyle}". Hindari jargon keuangan yang terlalu ru
             } else if (narratorVoiceSetInput.value === 'dialog_murni') {
                 narrationInstruction = `* 'narration_script' HARUS berisi kalimat langsung dari host untuk segmen ini. Jika hanya B-roll grafik, biarkan kosong. Dialog harus dalam Bahasa ${narratorLanguageText}.`;
             } else {
-                narrationInstruction = `* Tulis 'narration_script' (1-3 kalimat) sebagai Voice Over edukasi dari naskah asli untuk segmen tersebut. Naskah harus dalam Bahasa ${narratorLanguageText}.`;
+                narrationInstruction = `* Tulis 'narration_script' (maximum 20 kata berdurasi 8 detik) sebagai Voice Over edukasi dari naskah asli untuk segmen tersebut. Naskah harus dalam Bahasa ${narratorLanguageText}.`;
             }
 
             const prompt = `Anda adalah seorang Sutradara Video Edukasi dan Produser Konten Keuangan. Tugas Anda adalah mengubah naskah materi menjadi papan cerita (storyboard) dalam format JSON.
@@ -933,7 +933,11 @@ COMPOSITION: [Detail the shot composition, camera perspective, and movement from
 
 LIGHTING: [Describe the lighting, mood, and atmosphere. e.g., "Cool neon blue and glowing green accents to signify profit", "Soft professional studio lighting"].
 
-NEGATIVE_PROMPT: [Always include: ${negativeKeywords}]`;
+NEGATIVE_PROMPT: [Always include: ${negativeKeywords}]
+
+NARRATION : [${narrationScript}]
+
+MIXING : [${audioMixingGuide}]`;
 
             try {
                 let result = await callGeminiAPI(prompt);
